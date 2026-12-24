@@ -10,7 +10,6 @@ export function getHtml(this: DvxDashboardElement) {
   return html`
     <section class="welcome" aria-label="Painel DVX">
       <div class="welcome-copy">
-        <img class="brand-logo" src="dvx_logo.webp" alt="Logotipo DVX com coroa dourada" />
         <span class="eyebrow">DVX BROWSER</span>
         <h1>Olá! O que vamos abrir hoje?</h1>
         <p>Seus jogos, ferramentas e páginas favoritas em um só lugar.</p>
