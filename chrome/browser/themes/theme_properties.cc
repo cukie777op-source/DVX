@@ -60,8 +60,6 @@ SkColor GetLightModeColor(int id) {
       return SK_ColorWHITE;
     case ThemeProperties::COLOR_NTP_TEXT:
       return SkColorSetRGB(0x17, 0x34, 0x5F);
-    case ThemeProperties::COLOR_NTP_LINK:
-      return SkColorSetRGB(0x17, 0x64, 0xD8);
     case ThemeProperties::COLOR_NTP_HEADER:
       return SkColorSetRGB(0x6B, 0x7F, 0x9A);
     case ThemeProperties::COLOR_CONTROL_BUTTON_BACKGROUND:
