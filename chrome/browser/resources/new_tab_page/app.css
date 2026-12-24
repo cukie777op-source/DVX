@@ -849,6 +849,13 @@ ntp-lens-upload-dialog {
 
 
 /* DVX brand header and theme support for the native New Tab Page shell. */
+/* Remove duplicate Chromium start-page cards; DVX owns the launch dashboard. */
+#mostVisited,
+#modules,
+#onboardingBanner,
+#customizeButtons {
+  display: none !important;
+}
 #dvxBrand {
   align-items: center;
   display: flex;
