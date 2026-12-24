@@ -21,6 +21,7 @@ build_webui("build") {
     "new_tab_page.html",
     "shared_vars.css",
     "dvx_logo.svg",
+    "dvx_logo.webp",
   ]
 
   extra_grdp_deps = [
