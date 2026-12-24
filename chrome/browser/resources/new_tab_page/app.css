@@ -903,6 +903,10 @@ ntp-lens-upload-dialog {
 :host-context(html[data-dvx-theme='dark']) #searchbox {
   --color-searchbox-background: #17243A;
   --color-searchbox-results-foreground: #EAF1FF;
+  --color-searchbox-selection-background: #29476D;
+  --color-searchbox-selection-foreground: #FFFFFF;
+  --color-composebox-type-ahead: #A6B8D4;
+  --cr-primary-text-color: #EAF1FF;
   --cr-searchbox-border: 1px solid #344D70;
   --cr-searchbox-shadow: 0 7px 22px rgba(0, 0, 0, .22);
 }
