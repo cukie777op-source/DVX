@@ -20,6 +20,7 @@ build_webui("build") {
   static_files = [
     "new_tab_page.html",
     "shared_vars.css",
+    "dvx_logo.svg",
   ]
 
   extra_grdp_deps = [
