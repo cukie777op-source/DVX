@@ -848,7 +848,39 @@ ntp-lens-upload-dialog {
 }
 
 
-/* DVX theme support for the native New Tab Page shell. */
+/* DVX brand header and theme support for the native New Tab Page shell. */
+#dvxBrand {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 26px auto 14px;
+  text-align: center;
+}
+
+#dvxBrand img {
+  background: #FFFFFF;
+  border-radius: 12px;
+  height: 66px;
+  object-fit: contain;
+  width: 66px;
+}
+
+#dvxBrand p {
+  color: #123C91;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  margin: 0;
+}
+
+#searchboxContainer {
+  margin-bottom: 10px;
+}
+
+dvx-dashboard {
+  width: 100%;
+}
 :host-context(html[data-dvx-theme='dark']) #rhsContent {
   background: #101A2B;
 }
