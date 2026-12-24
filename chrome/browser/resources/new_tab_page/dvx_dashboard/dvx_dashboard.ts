@@ -138,12 +138,20 @@ export class DvxDashboardElement extends CrLitElement {
   }
 
   private saveShortcuts_() {
-    localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(this.shortcuts_));
+    try {
+      localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(this.shortcuts_));
+    } catch {
+      this.errorMessage_ = 'Não foi possível salvar os atalhos neste perfil.';
+    }
   }
 
   private restoreTheme_() {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    this.theme_ = saved === 'dark' ? 'dark' : 'light';
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      this.theme_ = saved === 'dark' ? 'dark' : 'light';
+    } catch {
+      this.theme_ = 'light';
+    }
     this.applyTheme_(this.theme_, false);
   }
 
@@ -151,7 +159,11 @@ export class DvxDashboardElement extends CrLitElement {
     this.theme_ = theme;
     document.documentElement.dataset['dvxTheme'] = theme;
     if (persist) {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // Keep the selected theme for the current tab even when storage is blocked.
+      }
     }
   }
 
@@ -223,6 +235,24 @@ export class DvxDashboardElement extends CrLitElement {
   protected onCancelAdd_() {
     this.showAddForm_ = false;
     this.errorMessage_ = '';
+  }
+
+  protected onMoveShortcut_(event: Event) {
+    const button = event.currentTarget as HTMLButtonElement;
+    const id = button.dataset['id'];
+    const direction = button.dataset['direction'];
+    if (!id || (direction !== 'up' && direction !== 'down')) {
+      return;
+    }
+    const index = this.shortcuts_.findIndex(item => item.id === id);
+    const nextIndex = index + (direction === 'up' ? -1 : 1);
+    if (index < 0 || nextIndex < 0 || nextIndex >= this.shortcuts_.length) {
+      return;
+    }
+    const next = [...this.shortcuts_];
+    [next[index], next[nextIndex]] = [next[nextIndex]!, next[index]!];
+    this.shortcuts_ = next;
+    this.saveShortcuts_();
   }
 
   protected onRemoveShortcut_(event: Event) {
