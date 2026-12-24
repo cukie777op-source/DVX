@@ -51,6 +51,10 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
           the msan builder. See crbug.com/40743659.
           Note: <cr-left-hand-side> also relies on <ntp-logo> always firing
           doodle-loaded so doodle_ resolves from undefined even when hidden. -->
+      <section id="dvxBrand" aria-label="DVX Browser">
+        <img src="dvx_logo.svg" alt="DVX Browser" />
+        <p>Seu espaço. Sua navegação.</p>
+      </section>
       <ntp-logo id="logo" ?single-colored="${this.singleColoredLogo_}"
           .theme="${this.theme_}" ?hidden="${!this.logoEnabled_}"
           @doodle-loaded="${this.onDoodleLoaded_}">
