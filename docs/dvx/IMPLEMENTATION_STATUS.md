@@ -8,7 +8,9 @@ Esta branch contém a primeira integração real da identidade DVX à árvore Ch
 - Marca DVX original: imagem fornecida pelo proprietário usada na página inicial, no logo de produto SVG e nos ícones Windows Chromium/app list.
 - Nova aba DVX: marca e slogan acima da caixa de pesquisa nativa.
 - Dashboard: relógio e data em pt-BR, atalhos para Steam, Epic Games, Roblox, Minecraft, Discord, Downloads, Extensões, histórico, favoritos, configurações, DVX Boost (atalho para desempenho do Chromium) e DVX Shield (atalho para segurança do Chromium).
-- Personalização dos atalhos: adicionar site HTTP/HTTPS, remover, reordenar, restaurar padrão e salvar no armazenamento local do perfil.
+- Personalização dos atalhos: adicionar sites HTTP/HTTPS, remover, reordenar, restaurar padrões e salvar no armazenamento local do perfil.
+- Validação dos dados restaurados: limite de 24 itens, campos com tamanho limitado, identificadores únicos e esquemas internos restritos aos atalhos nativos conhecidos.
+- Falhas ao salvar: alterações de atalhos são revertidas quando o armazenamento do perfil não aceita a gravação, com mensagem visível no painel.
 - Tema: alternância claro/escuro com persistência local.
 - Aparência do Chromium: cores padrão azul/branco, com fundo de frame azul muito claro, texto de barra azul profundo e links azuis.
 - Configurações: acentos de links e foco em azul.
