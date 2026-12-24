@@ -732,3 +732,60 @@ ntp-lens-upload-dialog {
 :host(:not([show-background-image_])) #rhsContent {
   background-color: var(--color-new-tab-page-background);
 }
+
+
+/* DVX Browser identity layer. Keep native NTP functionality and layout. */
+:host {
+  --dvx-blue: #1764D8;
+  --dvx-deep-blue: #123C91;
+  --dvx-ink: #17345F;
+  --dvx-white: #FFFFFF;
+  --dvx-surface: #F5F8FF;
+  --dvx-gold: #D6AF42;
+}
+
+:host(:not([show-background-image_])) #rhsContent {
+  background: var(--dvx-surface);
+}
+
+#dvxBrand {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  margin: 30px auto 18px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+#dvxBrand img {
+  display: block;
+  height: auto;
+  max-height: 112px;
+  max-width: min(280px, 70vw);
+  object-fit: contain;
+  width: 100%;
+}
+
+#dvxBrand p {
+  color: var(--dvx-deep-blue);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin: 0;
+}
+
+#logo {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #dvxBrand img {
+    transition: transform 160ms ease, filter 160ms ease;
+  }
+  #dvxBrand img:hover {
+    filter: drop-shadow(0 5px 12px rgba(23, 100, 216, .16));
+    transform: translateY(-2px);
+  }
+}
