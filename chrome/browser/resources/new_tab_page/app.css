@@ -846,3 +846,17 @@ ntp-lens-upload-dialog {
     grid-template-columns: repeat(2, minmax(120px, 1fr));
   }
 }
+
+
+/* DVX theme support for the native New Tab Page shell. */
+:host-context(html[data-dvx-theme='dark']) #rhsContent {
+  background: #101A2B;
+}
+
+:host-context(html[data-dvx-theme='dark']) #searchboxContainer {
+  color-scheme: dark;
+}
+
+#logo {
+  display: none;
+}
