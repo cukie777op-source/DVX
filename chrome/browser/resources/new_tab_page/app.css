@@ -886,6 +886,11 @@ ntp-lens-upload-dialog {
 }
 
 #searchbox {
+  --color-searchbox-background: #FFFFFF;
+  --color-searchbox-results-foreground: #17345F;
+  --color-searchbox-selection-background: #DFEAFF;
+  --color-searchbox-selection-foreground: #123C91;
+  --cr-primary-text-color: #17345F;
   --cr-searchbox-border-radius: 18px;
   --cr-searchbox-height: 56px;
   --cr-searchbox-border: 1px solid #DCE6F5;
