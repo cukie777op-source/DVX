@@ -49,6 +49,10 @@ export class DvxDashboardElement extends CrLitElement {
       shortcuts_: {type: Array},
       editing_: {type: Boolean},
       theme_: {type: String},
+      showAddForm_: {type: Boolean},
+      newTitle_: {type: String},
+      newUrl_: {type: String},
+      errorMessage_: {type: String},
     };
   }
 
@@ -57,6 +61,10 @@ export class DvxDashboardElement extends CrLitElement {
   accessor shortcuts_: DvxShortcut[] = DEFAULT_SHORTCUTS.map(item => ({...item}));
   accessor editing_: boolean = false;
   accessor theme_: string = 'light';
+  accessor showAddForm_: boolean = false;
+  accessor newTitle_: string = '';
+  accessor newUrl_: string = '';
+  accessor errorMessage_: string = '';
 
   private clockTimer_: number|null = null;
 
@@ -157,37 +165,64 @@ export class DvxDashboardElement extends CrLitElement {
 
   protected onAddShortcut_() {
     if (this.shortcuts_.length >= 24) {
-      window.alert('Você pode salvar até 24 atalhos.');
+      this.errorMessage_ = 'Você pode salvar até 24 atalhos.';
+      this.showAddForm_ = true;
       return;
     }
-    const title = window.prompt('Nome do atalho:');
-    if (!title || !title.trim()) {
+    this.newTitle_ = '';
+    this.newUrl_ = '';
+    this.errorMessage_ = '';
+    this.showAddForm_ = true;
+  }
+
+  protected onTitleInput_(event: Event) {
+    this.newTitle_ = (event.currentTarget as HTMLInputElement).value;
+  }
+
+  protected onUrlInput_(event: Event) {
+    this.newUrl_ = (event.currentTarget as HTMLInputElement).value;
+  }
+
+  protected onAddSubmit_(event: Event) {
+    event.preventDefault();
+    if (this.shortcuts_.length >= 24) {
+      this.errorMessage_ = 'Você pode salvar até 24 atalhos.';
       return;
     }
-    const rawUrl = window.prompt('Endereço do site (https://...):');
-    if (!rawUrl || !rawUrl.trim()) {
+    const title = this.newTitle_.trim();
+    if (!title) {
+      this.errorMessage_ = 'Digite um nome para o atalho.';
       return;
     }
     let url: URL;
     try {
-      url = new URL(rawUrl.trim().includes('://') ? rawUrl.trim() : 'https://' + rawUrl.trim());
+      url = new URL(this.newUrl_.trim());
     } catch {
-      window.alert('Esse endereço não parece válido.');
+      this.errorMessage_ = 'Digite um endereço válido, como https://exemplo.com.';
       return;
     }
     if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-      window.alert('Por segurança, use um endereço HTTP ou HTTPS.');
+      this.errorMessage_ = 'Por segurança, use um endereço HTTP ou HTTPS.';
       return;
     }
     const shortcut: DvxShortcut = {
       id: 'custom-' + Date.now().toString(),
-      title: title.trim().slice(0, 28).toUpperCase(),
+      title: title.slice(0, 28).toUpperCase(),
       description: url.hostname,
       url: url.href,
       icon: '🌐',
     };
     this.shortcuts_ = [...this.shortcuts_, shortcut];
     this.saveShortcuts_();
+    this.showAddForm_ = false;
+    this.newTitle_ = '';
+    this.newUrl_ = '';
+    this.errorMessage_ = '';
+  }
+
+  protected onCancelAdd_() {
+    this.showAddForm_ = false;
+    this.errorMessage_ = '';
   }
 
   protected onRemoveShortcut_(event: Event) {
