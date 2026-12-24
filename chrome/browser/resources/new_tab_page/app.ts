@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import './logo.js';
+import './dvx_dashboard/dvx_dashboard.js';
 import './ntp_searchbox.js';
 import './left_hand_side.js';
 import '/strings.m.js';
