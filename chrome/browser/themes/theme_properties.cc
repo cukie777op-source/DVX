@@ -48,6 +48,10 @@ SkColor GetLightModeColor(int id) {
     case ThemeProperties::COLOR_TAB_BACKGROUND_ACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_BACKGROUND_ACTIVE_FRAME_INACTIVE:
       return SK_ColorWHITE;
+    case ThemeProperties::COLOR_TAB_FOREGROUND_ACTIVE_FRAME_ACTIVE:
+    case ThemeProperties::COLOR_TOOLBAR_BUTTON_ICON:
+    case ThemeProperties::COLOR_NTP_LINK:
+      return SkColorSetRGB(0x17, 0x64, 0xD8);
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_INACTIVE:
     case ThemeProperties::COLOR_TOOLBAR_TEXT:
@@ -67,10 +71,12 @@ SkColor GetLightModeColor(int id) {
 
     // Properties not stored in theme pack.
     case ThemeProperties::COLOR_TAB_STROKE_FRAME_ACTIVE:
+      return SkColorSetA(SkColorSetRGB(0x17, 0x64, 0xD8), 0x50);
     case ThemeProperties::COLOR_TAB_STROKE_FRAME_INACTIVE:
+      return SkColorSetA(SkColorSetRGB(0x18, 0x52, 0xA6), 0x28);
     case ThemeProperties::COLOR_TOOLBAR_TOP_SEPARATOR_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TOOLBAR_TOP_SEPARATOR_FRAME_INACTIVE:
-      return SkColorSetA(SK_ColorBLACK, 0x40);
+      return SkColorSetA(SkColorSetRGB(0x18, 0x52, 0xA6), 0x20);
     case ThemeProperties::COLOR_FEATURE_PROMO_BUBBLE_BACKGROUND:
     case ThemeProperties::COLOR_FEATURE_PROMO_BUBBLE_DEFAULT_BUTTON_FOREGROUND:
       return gfx::kGoogleBlue700;
@@ -127,13 +133,16 @@ std::optional<SkColor> GetIncognitoColor(int id) {
       return SkColorSetRGB(0x35, 0x36, 0x3A);
     case ThemeProperties::COLOR_TOOLBAR_TEXT:
       return SK_ColorWHITE;
+    case ThemeProperties::COLOR_TOOLBAR_BUTTON_ICON:
+    case ThemeProperties::COLOR_TAB_FOREGROUND_ACTIVE_FRAME_ACTIVE:
+      return SkColorSetRGB(0xA9, 0xC7, 0xFF);
     case ThemeProperties::COLOR_NTP_TEXT:
       return gfx::kGoogleGrey200;
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_INACTIVE:
       return gfx::kGoogleGrey400;
     case ThemeProperties::COLOR_NTP_LINK:
-      return gfx::kGoogleBlue300;
+      return SkColorSetRGB(0xA9, 0xC7, 0xFF);
     default:
       return std::nullopt;
   }
