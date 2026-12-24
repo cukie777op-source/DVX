@@ -16,18 +16,90 @@ interface DvxShortcut {
 }
 
 const DEFAULT_SHORTCUTS: DvxShortcut[] = [
-  {id: 'steam', title: 'STEAM', description: 'Loja de jogos', url: 'https://store.steampowered.com/', icon: '🎮'},
-  {id: 'epic', title: 'EPIC GAMES', description: 'Jogos e ofertas', url: 'https://store.epicgames.com/', icon: '🕹️'},
-  {id: 'roblox', title: 'ROBLOX', description: 'Experiências', url: 'https://www.roblox.com/', icon: '⬜'},
-  {id: 'minecraft', title: 'MINECRAFT', description: 'Portal oficial', url: 'https://www.minecraft.net/', icon: '⛏️'},
-  {id: 'discord', title: 'DISCORD', description: 'Comunidade', url: 'https://discord.com/app', icon: '💬'},
-  {id: 'downloads', title: 'DOWNLOADS', description: 'Seus arquivos', url: 'chrome://downloads/', icon: '⬇️'},
-  {id: 'extensions', title: 'EXTENSÕES', description: 'Seus complementos', url: 'chrome://extensions/', icon: '🧩'},
-  {id: 'boost', title: 'DVX BOOST', description: 'Memória e desempenho', url: 'chrome://settings/performance', icon: '⚡'},
-  {id: 'shield', title: 'DVX SHIELD', description: 'Privacidade e segurança', url: 'chrome://settings/security', icon: '🛡️'},
-  {id: 'history', title: 'HISTÓRICO', description: 'Páginas visitadas', url: 'chrome://history/', icon: '🕘'},
-  {id: 'bookmarks', title: 'FAVORITOS', description: 'Sites salvos', url: 'chrome://bookmarks/', icon: '⭐'},
-  {id: 'settings', title: 'CONFIGURAÇÕES', description: 'Personalizar navegador', url: 'chrome://settings/', icon: '⚙️'},
+  {
+    id: 'steam',
+    title: 'STEAM',
+    description: 'Loja de jogos',
+    url: 'https://store.steampowered.com/',
+    icon: '🎮',
+  },
+  {
+    id: 'epic',
+    title: 'EPIC GAMES',
+    description: 'Jogos e ofertas',
+    url: 'https://store.epicgames.com/',
+    icon: '🕹️',
+  },
+  {
+    id: 'roblox',
+    title: 'ROBLOX',
+    description: 'Experiências',
+    url: 'https://www.roblox.com/',
+    icon: '⬜',
+  },
+  {
+    id: 'minecraft',
+    title: 'MINECRAFT',
+    description: 'Portal oficial',
+    url: 'https://www.minecraft.net/',
+    icon: '⛏️',
+  },
+  {
+    id: 'discord',
+    title: 'DISCORD',
+    description: 'Comunidade',
+    url: 'https://discord.com/app',
+    icon: '💬',
+  },
+  {
+    id: 'downloads',
+    title: 'DOWNLOADS',
+    description: 'Seus arquivos',
+    url: 'chrome://downloads/',
+    icon: '⬇️',
+  },
+  {
+    id: 'extensions',
+    title: 'EXTENSÕES',
+    description: 'Seus complementos',
+    url: 'chrome://extensions/',
+    icon: '🧩',
+  },
+  {
+    id: 'boost',
+    title: 'DVX BOOST',
+    description: 'Memória e desempenho',
+    url: 'chrome://settings/performance',
+    icon: '⚡',
+  },
+  {
+    id: 'shield',
+    title: 'DVX SHIELD',
+    description: 'Privacidade e segurança',
+    url: 'chrome://settings/security',
+    icon: '🛡️',
+  },
+  {
+    id: 'history',
+    title: 'HISTÓRICO',
+    description: 'Páginas visitadas',
+    url: 'chrome://history/',
+    icon: '🕘',
+  },
+  {
+    id: 'bookmarks',
+    title: 'FAVORITOS',
+    description: 'Sites salvos',
+    url: 'chrome://bookmarks/',
+    icon: '⭐',
+  },
+  {
+    id: 'settings',
+    title: 'CONFIGURAÇÕES',
+    description: 'Personalizar navegador',
+    url: 'chrome://settings/',
+    icon: '⚙️',
+  },
 ];
 
 const SHORTCUTS_STORAGE_KEY = 'dvx-browser-shortcuts-v1';
@@ -109,10 +181,15 @@ export class DvxDashboardElement extends CrLitElement {
         return;
       }
       const parsed: unknown = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length <= 24 &&
-          parsed.every(item => this.isValidShortcut_(item))) {
-        this.shortcuts_ = parsed;
+      if (!Array.isArray(parsed) || parsed.length > 24 ||
+          !parsed.every(item => this.isValidShortcut_(item))) {
+        throw new Error('Invalid shortcut data');
       }
+      const ids = new Set(parsed.map(item => item.id));
+      if (ids.size !== parsed.length) {
+        throw new Error('Duplicate shortcut identifiers');
+      }
+      this.shortcuts_ = parsed;
     } catch {
       this.shortcuts_ = DEFAULT_SHORTCUTS.map(item => ({...item}));
     }
@@ -123,25 +200,41 @@ export class DvxDashboardElement extends CrLitElement {
       return false;
     }
     const shortcut = item as Record<string, unknown>;
-    if (typeof shortcut.id !== 'string' || typeof shortcut.title !== 'string' ||
+    if (typeof shortcut.id !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,80}$/.test(shortcut.id) ||
+        typeof shortcut.title !== 'string' ||
+        shortcut.title.length < 1 || shortcut.title.length > 28 ||
         typeof shortcut.description !== 'string' ||
-        typeof shortcut.url !== 'string' || typeof shortcut.icon !== 'string') {
+        shortcut.description.length > 120 ||
+        typeof shortcut.url !== 'string' ||
+        shortcut.url.length > 2048 ||
+        typeof shortcut.icon !== 'string' ||
+        shortcut.icon.length > 12) {
       return false;
     }
+
+    if (DEFAULT_SHORTCUTS.some(item => item.url === shortcut.url)) {
+      return true;
+    }
+
     try {
       const url = new URL(shortcut.url);
-      return url.protocol === 'https:' || url.protocol === 'http:' ||
-          shortcut.url.startsWith('chrome://');
+      return (url.protocol === 'https:' || url.protocol === 'http:') &&
+          !!url.hostname;
     } catch {
       return false;
     }
   }
 
-  private saveShortcuts_() {
+  private saveShortcuts_(): boolean {
     try {
-      localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(this.shortcuts_));
+      localStorage.setItem(
+          SHORTCUTS_STORAGE_KEY, JSON.stringify(this.shortcuts_));
+      this.errorMessage_ = '';
+      return true;
     } catch {
       this.errorMessage_ = 'Não foi possível salvar os atalhos neste perfil.';
+      return false;
     }
   }
 
@@ -224,12 +317,15 @@ export class DvxDashboardElement extends CrLitElement {
       url: url.href,
       icon: '🌐',
     };
-    this.shortcuts_ = [...this.shortcuts_, shortcut];
-    this.saveShortcuts_();
+    const previousShortcuts = this.shortcuts_;
+    this.shortcuts_ = [...previousShortcuts, shortcut];
+    if (!this.saveShortcuts_()) {
+      this.shortcuts_ = previousShortcuts;
+      return;
+    }
     this.showAddForm_ = false;
     this.newTitle_ = '';
     this.newUrl_ = '';
-    this.errorMessage_ = '';
   }
 
   protected onCancelAdd_() {
@@ -260,13 +356,20 @@ export class DvxDashboardElement extends CrLitElement {
     if (!id) {
       return;
     }
-    this.shortcuts_ = this.shortcuts_.filter(item => item.id !== id);
-    this.saveShortcuts_();
+    const previousShortcuts = this.shortcuts_;
+    this.shortcuts_ = previousShortcuts.filter(item => item.id !== id);
+    if (!this.saveShortcuts_()) {
+      this.shortcuts_ = previousShortcuts;
+    }
   }
 
   protected onResetShortcuts_() {
+    const previousShortcuts = this.shortcuts_;
     this.shortcuts_ = DEFAULT_SHORTCUTS.map(item => ({...item}));
-    this.saveShortcuts_();
+    if (!this.saveShortcuts_()) {
+      this.shortcuts_ = previousShortcuts;
+      return;
+    }
     this.editing_ = false;
   }
 }
