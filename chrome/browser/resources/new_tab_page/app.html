@@ -55,6 +55,16 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
         <img src="dvx_logo.svg" alt="DVX Browser" />
         <p>Seu espaço. Sua navegação.</p>
       </section>
+      <nav id="dvxQuickLaunch" aria-label="Atalhos DVX">
+        <a href="https://store.steampowered.com/" aria-label="Steam"><span>STEAM</span><small>Loja de jogos</small></a>
+        <a href="https://store.epicgames.com/" aria-label="Epic Games"><span>EPIC GAMES</span><small>Jogos e ofertas</small></a>
+        <a href="https://www.roblox.com/" aria-label="Roblox"><span>ROBLOX</span><small>Experiências</small></a>
+        <a href="https://www.minecraft.net/" aria-label="Minecraft"><span>MINECRAFT</span><small>Portal oficial</small></a>
+        <a href="https://discord.com/app" aria-label="Discord"><span>DISCORD</span><small>Comunidade</small></a>
+        <a href="chrome://downloads/" aria-label="Downloads"><span>DOWNLOADS</span><small>Seus arquivos</small></a>
+        <a href="chrome://extensions/" aria-label="Extensões"><span>EXTENSÕES</span><small>Gerenciar</small></a>
+        <a href="chrome://settings/security" aria-label="Privacidade e segurança"><span>DVX SHIELD</span><small>Segurança</small></a>
+      </nav>
       <ntp-logo id="logo" ?single-colored="${this.singleColoredLogo_}"
           .theme="${this.theme_}" ?hidden="${!this.logoEnabled_}"
           @doodle-loaded="${this.onDoodleLoaded_}">
