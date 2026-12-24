@@ -61,6 +61,10 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
             @click="${this.onScrimClick_}"
             ?hidden="${!this.showScrim_}"></div>
       ` : ''}
+      <section id="dvxBrand" aria-label="DVX Browser">
+        <img src="dvx_logo.webp" alt="Logotipo DVX com coroa dourada" />
+        <p>Seu espaço. Sua navegação.</p>
+      </section>
       <div id="searchboxContainer"
           @focusin="${this.onSearchboxContainerFocusin_}"
           @focusout="${this.onSearchboxContainerFocusout_}">
@@ -114,7 +118,8 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
               @close-lens-search="${this.onCloseLensSearch_}">
           </ntp-lens-upload-dialog>
         ` : ''}
-      </div>
+      </div>      <dvx-dashboard></dvx-dashboard>
+
       ${this.lazyRender_ && this.ntpNextFeaturesEnabled_
       && this.isActionChipsVisible_ && this.composeboxEnabled ? html`
         <ntp-action-chips
