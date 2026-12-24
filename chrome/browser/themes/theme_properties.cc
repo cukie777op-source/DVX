@@ -36,7 +36,7 @@ SkColor GetLightModeColor(int id) {
     case ThemeProperties::COLOR_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_BACKGROUND_INACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_WINDOW_CONTROL_BUTTON_BACKGROUND_ACTIVE:
-      return SkColorSetRGB(0xDE, 0xE1, 0xE6);
+      return SkColorSetRGB(0xE9, 0xF1, 0xFF);
     case ThemeProperties::COLOR_FRAME_INACTIVE:
     case ThemeProperties::COLOR_TAB_BACKGROUND_INACTIVE_FRAME_INACTIVE:
     case ThemeProperties::COLOR_WINDOW_CONTROL_BUTTON_BACKGROUND_INACTIVE:
@@ -48,18 +48,20 @@ SkColor GetLightModeColor(int id) {
     case ThemeProperties::COLOR_TAB_BACKGROUND_ACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_BACKGROUND_ACTIVE_FRAME_INACTIVE:
       return SK_ColorWHITE;
+    case ThemeProperties::COLOR_TAB_FOREGROUND_ACTIVE_FRAME_ACTIVE:
+    case ThemeProperties::COLOR_TOOLBAR_BUTTON_ICON:
+    case ThemeProperties::COLOR_NTP_LINK:
+      return SkColorSetRGB(0x17, 0x64, 0xD8);
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_INACTIVE:
     case ThemeProperties::COLOR_TOOLBAR_TEXT:
-      return gfx::kGoogleGrey800;
+      return SkColorSetRGB(0x12, 0x3C, 0x91);
     case ThemeProperties::COLOR_NTP_BACKGROUND:
       return SK_ColorWHITE;
     case ThemeProperties::COLOR_NTP_TEXT:
-      return SK_ColorBLACK;
-    case ThemeProperties::COLOR_NTP_LINK:
-      return SkColorSetRGB(0x06, 0x37, 0x74);
+      return SkColorSetRGB(0x17, 0x34, 0x5F);
     case ThemeProperties::COLOR_NTP_HEADER:
-      return SkColorSetRGB(0x96, 0x96, 0x96);
+      return SkColorSetRGB(0x6B, 0x7F, 0x9A);
     case ThemeProperties::COLOR_CONTROL_BUTTON_BACKGROUND:
       return SK_ColorTRANSPARENT;
     case ThemeProperties::COLOR_NTP_LOGO:
@@ -67,10 +69,12 @@ SkColor GetLightModeColor(int id) {
 
     // Properties not stored in theme pack.
     case ThemeProperties::COLOR_TAB_STROKE_FRAME_ACTIVE:
+      return SkColorSetA(SkColorSetRGB(0x17, 0x64, 0xD8), 0x50);
     case ThemeProperties::COLOR_TAB_STROKE_FRAME_INACTIVE:
+      return SkColorSetA(SkColorSetRGB(0x18, 0x52, 0xA6), 0x28);
     case ThemeProperties::COLOR_TOOLBAR_TOP_SEPARATOR_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TOOLBAR_TOP_SEPARATOR_FRAME_INACTIVE:
-      return SkColorSetA(SK_ColorBLACK, 0x40);
+      return SkColorSetA(SkColorSetRGB(0x18, 0x52, 0xA6), 0x20);
     case ThemeProperties::COLOR_FEATURE_PROMO_BUBBLE_BACKGROUND:
     case ThemeProperties::COLOR_FEATURE_PROMO_BUBBLE_DEFAULT_BUTTON_FOREGROUND:
       return gfx::kGoogleBlue700;
@@ -127,13 +131,16 @@ std::optional<SkColor> GetIncognitoColor(int id) {
       return SkColorSetRGB(0x35, 0x36, 0x3A);
     case ThemeProperties::COLOR_TOOLBAR_TEXT:
       return SK_ColorWHITE;
+    case ThemeProperties::COLOR_TOOLBAR_BUTTON_ICON:
+    case ThemeProperties::COLOR_TAB_FOREGROUND_ACTIVE_FRAME_ACTIVE:
+      return SkColorSetRGB(0xA9, 0xC7, 0xFF);
     case ThemeProperties::COLOR_NTP_TEXT:
       return gfx::kGoogleGrey200;
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_ACTIVE:
     case ThemeProperties::COLOR_TAB_FOREGROUND_INACTIVE_FRAME_INACTIVE:
       return gfx::kGoogleGrey400;
     case ThemeProperties::COLOR_NTP_LINK:
-      return gfx::kGoogleBlue300;
+      return SkColorSetRGB(0xA9, 0xC7, 0xFF);
     default:
       return std::nullopt;
   }
