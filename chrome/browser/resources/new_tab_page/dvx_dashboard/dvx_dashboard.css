@@ -257,6 +257,15 @@ a:focus-visible {
   font-size: 10px;
 }
 
+.shortcut-controls {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  right: 7px;
+  top: 7px;
+}
+
+.move,
 .remove {
   align-items: center;
   background: #FFFFFF;
@@ -268,10 +277,17 @@ a:focus-visible {
   justify-content: center;
   min-height: 25px;
   padding: 0;
-  position: absolute;
-  right: 7px;
-  top: 7px;
   width: 25px;
+}
+
+.move {
+  background: #F0F5FF;
+  border: 1px solid #DCE6F5;
+  color: #1764D8;
+}
+
+.move:hover {
+  background: #DFEAFF;
 }
 
 .edit-footer {
@@ -334,6 +350,12 @@ a:focus-visible {
 
 :host-context(html[data-dvx-theme='dark']) .shortcut-icon {
   background: #243A5B;
+}
+
+:host-context(html[data-dvx-theme='dark']) .move {
+  background: #243A5B;
+  border-color: #344D70;
+  color: #BFD5FF;
 }
 
 :host-context(html[data-dvx-theme='dark']) .remove {
