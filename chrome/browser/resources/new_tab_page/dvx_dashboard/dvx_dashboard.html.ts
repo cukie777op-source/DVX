@@ -38,6 +38,11 @@ export function getHtml(this: DvxDashboardElement) {
           </button>
         </div>
       </div>
+      ${this.errorMessage_ && !this.showAddForm_ ? html`
+        <p class="form-error" role="alert" aria-live="polite">
+          ${this.errorMessage_}
+        </p>
+      ` : ''}
       ${this.showAddForm_ ? html`
         <form class="add-form" @submit="${this.onAddSubmit_}">
           <label>Nome do atalho
@@ -54,13 +59,18 @@ export function getHtml(this: DvxDashboardElement) {
             <button class="primary" type="submit">Salvar atalho</button>
             <button class="secondary" type="button" @click="${this.onCancelAdd_}">Cancelar</button>
           </div>
-          ${this.errorMessage_ ? html`<p class="form-error" role="alert">${this.errorMessage_}</p>` : ''}
+          ${this.errorMessage_ ? html`
+            <p class="form-error" role="alert" aria-live="polite">
+              ${this.errorMessage_}
+            </p>
+          ` : ''}
         </form>
       ` : ''}
       <div class="shortcut-grid">
         ${this.shortcuts_.map(shortcut => html`
           <div class="shortcut-card">
-            <a class="shortcut-link" href="${shortcut.url}" aria-label="${shortcut.title}: ${shortcut.description}">
+            <a class="shortcut-link" href="${shortcut.url}"
+                aria-label="${shortcut.title}: ${shortcut.description}">
               <span class="shortcut-icon" aria-hidden="true">${shortcut.icon}</span>
               <span class="shortcut-title">${shortcut.title}</span>
               <span class="shortcut-description">${shortcut.description}</span>
