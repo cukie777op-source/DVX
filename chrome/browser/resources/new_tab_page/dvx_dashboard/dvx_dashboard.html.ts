@@ -12,8 +12,8 @@ export function getHtml(this: DvxDashboardElement) {
       <div class="welcome-copy">
         <img class="brand-logo" src="dvx_logo.webp" alt="Logotipo DVX com coroa dourada" />
         <span class="eyebrow">DVX BROWSER</span>
-        <h1>Seu espaço. Sua navegação.</h1>
-        <p>Um lugar para jogar, explorar e continuar de onde parou.</p>
+        <h1>Olá! O que vamos abrir hoje?</h1>
+        <p>Seus jogos, ferramentas e páginas favoritas em um só lugar.</p>
       </div>
       <div class="clock" aria-label="Relógio">
         <strong>${this.time_}</strong>
