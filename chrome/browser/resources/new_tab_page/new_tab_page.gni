@@ -50,8 +50,8 @@ all_ts_files =
 
 # Files holding a Lit element definition and have an equivalent .html file.
 all_web_component_files = [
-                            "app.ts",
-                            "dvx_dashboard/dvx_dashboard.ts",
+  "app.ts",
+  "dvx_dashboard/dvx_dashboard.ts",
                             "doodle_share_dialog.ts",
                             "iframe.ts",
                             "lens_form.ts",
