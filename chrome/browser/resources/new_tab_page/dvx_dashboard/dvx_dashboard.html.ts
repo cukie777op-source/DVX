@@ -67,10 +67,16 @@ export function getHtml(this: DvxDashboardElement) {
               <span class="shortcut-description">${shortcut.description}</span>
             </a>
             ${this.editing_ ? html`
-              <button class="remove" type="button" data-id="${shortcut.id}"
-                  aria-label="Remover ${shortcut.title}" @click="${this.onRemoveShortcut_}">
-                ×
-              </button>
+              <div class="shortcut-controls" aria-label="Organizar ${shortcut.title}">
+                <button class="move" type="button" data-id="${shortcut.id}"
+                    data-direction="up" aria-label="Mover ${shortcut.title} para cima"
+                    @click="${this.onMoveShortcut_}">↑</button>
+                <button class="move" type="button" data-id="${shortcut.id}"
+                    data-direction="down" aria-label="Mover ${shortcut.title} para baixo"
+                    @click="${this.onMoveShortcut_}">↓</button>
+                <button class="remove" type="button" data-id="${shortcut.id}"
+                    aria-label="Remover ${shortcut.title}" @click="${this.onRemoveShortcut_}">×</button>
+              </div>
             ` : ''}
           </div>
         `)}
