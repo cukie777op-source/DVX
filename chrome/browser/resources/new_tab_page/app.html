@@ -51,7 +51,6 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
           the msan builder. See crbug.com/40743659.
           Note: <cr-left-hand-side> also relies on <ntp-logo> always firing
           doodle-loaded so doodle_ resolves from undefined even when hidden. -->
-      <dvx-dashboard></dvx-dashboard>
       <ntp-logo id="logo" ?single-colored="${this.singleColoredLogo_}"
           .theme="${this.theme_}" ?hidden="${!this.logoEnabled_}"
           @doodle-loaded="${this.onDoodleLoaded_}">
@@ -118,7 +117,8 @@ import {SubmitButtonIconType} from 'chrome://resources/cr_components/composebox/
               @close-lens-search="${this.onCloseLensSearch_}">
           </ntp-lens-upload-dialog>
         ` : ''}
-      </div>      <dvx-dashboard></dvx-dashboard>
+      </div>
+      <dvx-dashboard></dvx-dashboard>
 
       ${this.lazyRender_ && this.ntpNextFeaturesEnabled_
       && this.isActionChipsVisible_ && this.composeboxEnabled ? html`
