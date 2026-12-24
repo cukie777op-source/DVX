@@ -345,10 +345,13 @@ export class DvxDashboardElement extends CrLitElement {
     if (index < 0 || nextIndex < 0 || nextIndex >= this.shortcuts_.length) {
       return;
     }
-    const next = [...this.shortcuts_];
+    const previousShortcuts = this.shortcuts_;
+    const next = [...previousShortcuts];
     [next[index], next[nextIndex]] = [next[nextIndex]!, next[index]!];
     this.shortcuts_ = next;
-    this.saveShortcuts_();
+    if (!this.saveShortcuts_()) {
+      this.shortcuts_ = previousShortcuts;
+    }
   }
 
   protected onRemoveShortcut_(event: Event) {
