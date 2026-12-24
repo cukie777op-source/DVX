@@ -311,7 +311,7 @@ export class DvxDashboardElement extends CrLitElement {
       return;
     }
     const shortcut: DvxShortcut = {
-      id: 'custom-' + Date.now().toString(),
+      id: 'custom-' + crypto.randomUUID(),
       title: title.slice(0, 28).toUpperCase(),
       description: url.hostname,
       url: url.href,
