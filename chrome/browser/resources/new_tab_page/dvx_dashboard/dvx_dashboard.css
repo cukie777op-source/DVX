@@ -37,6 +37,22 @@
   letter-spacing: .18em;
 }
 
+.welcome-copy {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-logo {
+  background: #FFFFFF;
+  border-radius: 14px;
+  height: 68px;
+  margin-bottom: 10px;
+  object-fit: contain;
+  padding: 2px;
+  width: 68px;
+}
+
 .welcome h1 {
   color: var(--dvx-deep-blue);
   font-size: clamp(25px, 4vw, 36px);
